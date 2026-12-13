@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>四季豆股票组合跟踪（日更版）</title>
-<script src="chart.umd.min.js?v=202612111645"></script>
+<script src="chart.umd.min.js?v=202612131742"></script>
 <style>
   :root {
     --bg:#f5f7fa; --card:#fff; --ink:#1a2433; --sub:#6b7685; --line:#e6eaf0;
@@ -150,7 +150,27 @@
   .holding-rate.profit { color:var(--up); } .holding-rate.loss { color:var(--down); }
   .holding-missing { color:var(--sub); }
   .holdings-footnote { font-size:11px; color:var(--sub); margin-top:8px; line-height:1.65; overflow-wrap:anywhere; }
-  @media(max-width:760px){ .kpis{grid-template-columns:repeat(2,1fr);} .grid2{grid-template-columns:minmax(0,1fr);} }
+  .month-panel { padding:18px 20px 15px; }
+  .month-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; }
+  .month-heading h2 { margin:0 0 4px; }
+  .month-desc { color:var(--sub); font-size:12px; line-height:1.55; }
+  .month-badge { flex:none; padding:5px 9px; border-radius:999px; background:#eef3f8; color:var(--blue); font-size:11px; font-weight:700; }
+  .month-table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:10px; -webkit-overflow-scrolling:touch; }
+  .month-table { min-width:970px; margin:0; table-layout:fixed; font-size:12px; }
+  .month-table th,.month-table td { text-align:center; white-space:nowrap; padding:9px 6px; border-bottom:1px solid var(--line); }
+  .month-table thead th { position:sticky; top:0; z-index:2; background:#f8fafc; color:var(--sub); font-size:11px; }
+  .month-table .month-year { position:sticky; left:0; z-index:1; background:#f8fafc; color:var(--ink); font-weight:700; }
+  .month-table thead th:first-child { left:0; z-index:3; }
+  .month-table td { color:var(--cell-fg); background:var(--cell-bg); font-variant-numeric:tabular-nums; font-weight:650; }
+  .month-table td b { display:block; font-size:12px; }
+  .month-table td .month-amount { display:block; margin-top:3px; color:var(--sub); font-size:9.5px; font-weight:500; letter-spacing:-.2px; }
+  .month-table td.month-empty { background:#f4f6f8; color:#a0a8b2; font-weight:500; }
+  .month-table th.month-total,.month-table td:nth-last-child(2) { border-left:2px solid #d7e0e9; }
+  .month-table th.month-bench { color:var(--blue); }
+  .month-highlights { display:flex; flex-wrap:wrap; gap:9px 20px; padding:11px 2px 2px; color:var(--sub); font-size:11px; line-height:1.6; }
+  .month-highlights b { color:var(--ink); font-variant-numeric:tabular-nums; }
+  .month-footnote { margin-top:6px; color:var(--sub); font-size:11px; line-height:1.65; }
+  @media(max-width:760px){ .kpis{grid-template-columns:repeat(2,1fr);} .grid2{grid-template-columns:minmax(0,1fr);} .month-panel{padding:15px 12px;} .month-badge{font-size:10px;} .month-table{min-width:930px;} .month-table th,.month-table td{padding:8px 5px;} }
 </style>
 </head>
 <body>
@@ -183,6 +203,12 @@
       <div class="kpi" id="holding-total-pnl" data-pnl-cny="-1063500.094790720035280181283" title="截至2026-12-11，当前持仓市值减净投入摊薄成本，含本持仓周期已实现盈亏及已登记分红；港股沿同次估值汇率折人民币。每次日报生成自动重算，不含已结束持仓周期及未归属单股的账户费用。"><div class="l">持仓总盈亏</div><div class="v loss">-¥106.4万</div><div class="sub2">63项持仓 · 持仓表人民币盈亏合计</div></div>
     </div>
   </div>
+
+<div class="panel month-panel" id="return-calendar">
+    <style>#return-calendar .month-table-scroll{overflow-x:auto}#return-calendar table{width:100%;min-width:1080px;table-layout:fixed}#return-calendar th,#return-calendar td{padding:9px 3px;text-align:center;white-space:nowrap;font-size:12px}#return-calendar small{display:block;font-size:11px;margin-top:4px;color:#435368}#return-calendar .month-desc,#return-calendar .month-footnote{font-size:12px;color:#637287;line-height:1.7;margin:8px 0}#return-calendar th:nth-last-child(-n+2){width:88px}</style>
+    <h2>月度 · 年度收益</h2><div class="month-desc">净资产收益率（MWR） · 截至 2026-12-11　下排为人民币净损益，已扣除期间净入金。</div>
+    <div class="month-table-scroll"><table class="month-table"><thead><tr><th>年份</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th><th class="month-total">年内累计</th><th>同期沪深300</th></tr></thead><tbody><tr><th class="month-year">2026<small>07/13起</small></th><td class="month-empty">—</td><td class="month-empty">—</td><td class="month-empty">—</td><td class="month-empty">—</td><td class="month-empty">—</td><td class="month-empty">—</td><td style="background:rgba(212,56,13,0.245);color:#ad310e" title="2026-07-13 收盘至 2026-07-31 收盘 · 沪深300 -2.28% · 净损益 ¥+373,260.78"><b>+13.04%</b><small class="month-amount">+37.33万</small></td><td style="background:rgba(212,56,13,0.082);color:#ad310e" title="2026-07-31 收盘至 2026-08-31 收盘 · 沪深300 +0.80% · 净损益 ¥+53,403.30"><b>+1.65%</b><small class="month-amount">+5.34万</small></td><td style="background:rgba(35,120,4,0.066);color:#226b0c" title="2026-08-31 收盘至 2026-09-30 收盘 · 沪深300 -5.78% · 净损益 ¥-22,045.88"><b>-0.67%</b><small class="month-amount">-2.20万</small></td><td style="background:rgba(212,56,13,0.058);color:#ad310e" title="2026-09-30 收盘至 2026-10-30 收盘 · 沪深300 -8.54% · 净损益 ¥+5,715.81"><b>+0.17%</b><small class="month-amount">+5,716元</small></td><td style="background:rgba(35,120,4,0.075);color:#226b0c" title="2026-10-30 收盘至 2026-11-30 收盘 · 沪深300 +3.23% · 净损益 ¥-39,906.59"><b>-1.19%</b><small class="month-amount">-3.99万</small></td><td style="background:rgba(212,56,13,0.113);color:#ad310e" title="2026-11-30 收盘至 2026-12-11 收盘 · 沪深300 -3.03% · 净损益 ¥+117,733.08"><b>+3.54%</b><small class="month-amount">+11.77万</small></td><td style="background:rgba(212,56,13,0.245);color:#ad310e" title="2026-07-13 收盘至 2026-12-11 收盘 · 沪深300 -15.03% · 净损益 ¥+488,160.50"><b>+16.88%</b><small class="month-amount">+48.82万</small></td><td style="background:rgba(35,120,4,0.245);color:#226b0c" title="2026-07-13 收盘至 2026-12-11 收盘 · 沪深300 -15.03%"><b>-15.03%</b></td></tr></tbody></table></div><div class="month-highlights">中间完整月份 · 最佳 2026-08 +1.65%　最低 2026-11 -1.19%</div>
+    <div class="month-footnote">台账从 2026-07-13 收盘起算，首月和首年仅统计覆盖期，之前缺少完整现金流。月度与年度分别计算，基准同区间。分红及现金流以已登记记录为准。</div></div>
 
   <div class="panel">
     <h2>持仓总览（截至 2026-12-11）</h2>
@@ -297,7 +323,7 @@
 
     <div class="panel">
     <h2>⑦ 持仓周报（机构视角）· 自然周（周一~周五）2026-12-07 ~ 2026-12-11；数据截止最后交易日：2026-12-11（5 个交易日）；对比基准：2026-12-04 收盘</h2>
-    <div class="sub" style="margin-bottom:12px;">机构视角 · 客观复盘，不含主观判断。生成于 2026-12-11 16:45。</div>
+    <div class="sub" style="margin-bottom:12px;">机构视角 · 客观复盘，不含主观判断。生成于 2026-12-13 17:42。</div>
     <div class="kpis" style="margin-bottom:16px;"><div class="kpi"><div class="l">总资产周收益</div><div class="v asset">+2.97%</div></div><div class="kpi"><div class="l">净资产周收益</div><div class="v asset">+4.33%</div></div><div class="kpi"><div class="l">沪深300周收益</div><div class="v loss">-0.40%</div></div><div class="kpi"><div class="l">超额(总资产−沪深300)</div><div class="v asset">+3.37%</div></div><div class="kpi"><div class="l">周度相对波动(跟踪误差)</div><div class="v warn">15.21%(年化)</div></div><div class="kpi"><div class="l">周度信息比率（日频，非年化）</div><div class="v asset">0.70</div></div><div class="kpi"><div class="l">组合周度最大回撤</div><div class="v loss">-0.95%</div></div><div class="kpi"><div class="l">前五大持仓合计权重</div><div class="v warn">56.1%</div></div></div>
     <div class="change-suite">
       <section class="change-block executive"><h3>一、核心变动摘要 <span>Executive Summary</span></h3>
